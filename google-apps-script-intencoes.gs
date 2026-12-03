@@ -149,10 +149,12 @@ function doGet() {
       const tipo = String(row[2] || '').trim();
       const texto = String(row[3] || '').trim();
       const autor = String(row[4] || '').trim();
+      const autorizouMural = String(row[5] || '').trim().toUpperCase();
       const aprovado = String(row[6] || '').trim().toUpperCase();
       let expiraEm = parseDataCelula(row[7]);
 
-      if (aprovado !== 'SIM' || !texto) continue;
+      // Só exibe no quadro público se a pessoa autorizou E a Pastoral aprovou
+      if (autorizouMural !== 'SIM' || aprovado !== 'SIM' || !texto) continue;
 
       // Compatibilidade com linhas antigas que ainda não tinham a coluna H ("Exibir até")
       if (!expiraEm && dataEnvio && missa) {
